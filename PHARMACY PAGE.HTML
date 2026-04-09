@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicine Stock Management</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  input, button { margin: 5px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  th { background: #f4f4f4; }
+</style>
+</head>
+<body>
+
+<h1>Medicine Stock Management System</h1>
+
+<h2>Add Medicine</h2>
+<input type="text" id="medName" placeholder="Medicine Name">
+<input type="number" id="medStock" placeholder="Stock Quantity">
+<input type="date" id="medExpiry">
+<button onclick="addMedicine()">Add Medicine</button>
+
+<h2>Issue Medicine</h2>
+<input type="text" id="issueName" placeholder="Medicine Name">
+<input type="number" id="issueQty" placeholder="Quantity">
+<button onclick="issueMedicine()">Issue Medicine</button>
+
+<h2>Current Stock</h2>
+<table id="stockTable">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Stock</th>
+      <th>Expiry Date</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+// Load stock from localStorage
+let medicines = JSON.parse(localStorage.getItem('medicines')) || [];
+
+// Display stock
+function displayStock() {
+  const tbody = document.querySelector('#stockTable tbody');
+  tbody.innerHTML = '';
+  medicines.forEach(med => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${med.name}</td>
+      <td>${med.stock}</td>
+      <td>${med.expiry}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// Add medicine
+function addMedicine() {
+  const name = document.getElementById('medName').value.trim();
+  const stock = parseInt(document.getElementById('medStock').value);
+  const expiry = document.getElementById('medExpiry').value;
+
+  if (!name || isNaN(stock) || !expiry) {
+    alert('Please fill all fields correctly.');
+    return;
+  }
+
+  // Check if medicine exists
+  const existing = medicines.find(m => m.name.toLowerCase() === name.toLowerCase());
+  if (existing) {
+    existing.stock += stock;
+    existing.expiry = expiry; // Update expiry to latest
+  } else {
+    medicines.push({ name, stock, expiry });
+  }
+
+  localStorage.setItem('medicines', JSON.stringify(medicines));
+  displayStock();
+  alert('Medicine added/updated successfully!');
+}
+
+// Issue medicine
+function issueMedicine() {
+  const name = document.getElementById('issueName').value.trim();
+  const qty = parseInt(document.getElementById('issueQty').value);
+
+  const med = medicines.find(m => m.name.toLowerCase() === name.toLowerCase());
+  if (!med) {
+    alert('Medicine not found.');
+    return;
+  }
+
+  if (qty > med.stock) {
+    alert('Not enough stock!');
+    return;
+  }
+
+  med.stock -= qty;
+  localStorage.setItem('medicines', JSON.stringify(medicines));
+  displayStock();
+  alert('Medicine issued successfully!');
+}
+
+// Initial display
+displayStock();
+</script>
+
+</body>
+</html>

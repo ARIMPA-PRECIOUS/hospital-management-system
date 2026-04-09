@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f7f7f7;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        form, table {
+            background-color: #fff;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px #ccc;
+        }
+        input, select, button {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table th, table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+        table th {
+            background-color: #3498db;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Appointment Management -->
+    <h2>Appointment Management</h2>
+
+    <!-- Book Appointment -->
+    <form>
+        <h3>Book Appointment</h3>
+        <label>Patient Name:</label>
+        <input type="text" placeholder="Enter patient name">
+        <label>Doctor:</label>
+        <select>
+            <option>Dr. John Doe</option>
+            <option>Dr. Jane Smith</option>
+        </select>
+        <label>Date:</label>
+        <input type="date">
+        <label>Time:</label>
+        <input type="time">
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <!-- Cancel/Reschedule Appointment -->
+    <form>
+        <h3>Cancel / Reschedule Appointment</h3>
+        <label>Appointment ID:</label>
+        <input type="text" placeholder="Enter appointment ID">
+        <label>Action:</label>
+        <select>
+            <option>Cancel</option>
+            <option>Reschedule</option>
+        </select>
+        <label>New Date (if rescheduling):</label>
+        <input type="date">
+        <label>New Time (if rescheduling):</label>
+        <input type="time">
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- View Appointment Status -->
+    <form>
+        <h3>View Appointment Status</h3>
+        <label>Patient Name:</label>
+        <input type="text" placeholder="Enter patient name">
+        <button type="submit">Check Status</button>
+    </form>
+
+    <!-- Doctor Availability -->
+    <form>
+        <h3>Check Doctor Availability</h3>
+        <label>Doctor:</label>
+        <select>
+            <option>Dr. John Doe</option>
+            <option>Dr. Jane Smith</option>
+        </select>
+        <button type="submit">Check Availability</button>
+    </form>
+
+    <hr>
+
+    <!-- Patient Management -->
+    <h2>Patient Management</h2>
+
+    <!-- Admit Patient -->
+    <form>
+        <h3>Admit Patient</h3>
+        <label>Patient Name:</label>
+        <input type="text" placeholder="Enter patient name">
+        <label>Ward / Bed:</label>
+        <select>
+            <option>Ward A - Bed 1</option>
+            <option>Ward A - Bed 2</option>
+            <option>Ward B - Bed 1</option>
+        </select>
+        <button type="submit">Admit Patient</button>
+    </form>
+
+    <!-- Discharge Patient -->
+    <form>
+        <h3>Discharge Patient</h3>
+        <label>Patient ID:</label>
+        <input type="text" placeholder="Enter patient ID">
+        <button type="submit">Discharge Patient</button>
+    </form>
+
+    <!-- Bed/Ward Availability -->
+    <h3>Bed/Ward Availability</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Ward</th>
+                <th>Bed Number</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Ward A</td>
+                <td>Bed 1</td>
+                <td>Occupied</td>
+            </tr>
+            <tr>
+                <td>Ward A</td>
+                <td>Bed 2</td>
+                <td>Available</td>
+            </tr>
+            <tr>
+                <td>Ward B</td>
+                <td>Bed 1</td>
+                <td>Available</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

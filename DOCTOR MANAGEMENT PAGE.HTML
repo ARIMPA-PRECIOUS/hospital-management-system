@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background-color: #4CAF50;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .edit-btn {
+            background-color: #2196F3;
+        }
+
+        .delete-btn {
+            background-color: #f44336;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Doctor Management</h1>
+    <div class="container">
+        <form id="doctorForm">
+            <div>
+                <label for="doctorName">Doctor Name</label>
+                <input type="text" id="doctorName" required>
+            </div>
+            <div>
+                <label for="specialization">Specialization</label>
+                <select id="specialization" required>
+                    <option value="">Select Specialization</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Neurology">Neurology</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                </select>
+            </div>
+            <div>
+                <label for="schedule">Working Schedule</label>
+                <input type="text" id="schedule" placeholder="e.g., Mon-Fri 9AM-5PM" required>
+            </div>
+            <div>
+                <label for="patients">Assigned Patients</label>
+                <textarea id="patients" placeholder="Separate patient names with commas"></textarea>
+            </div>
+            <div class="full-width">
+                <button type="submit">Add / Update Doctor</button>
+            </div>
+        </form>
+
+        <table id="doctorTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Schedule</th>
+                    <th>Patients</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Doctor rows will appear here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const doctorForm = document.getElementById('doctorForm');
+        const doctorTable = document.getElementById('doctorTable').getElementsByTagName('tbody')[0];
+        let editIndex = -1;
+
+        doctorForm.addEventListener('submit', function(e){
+            e.preventDefault();
+            const name = document.getElementById('doctorName').value;
+            const specialization = document.getElementById('specialization').value;
+            const schedule = document.getElementById('schedule').value;
+            const patients = document.getElementById('patients').value;
+
+            const doctorData = { name, specialization, schedule, patients };
+
+            if(editIndex === -1) {
+                addDoctorRow(doctorData);
+            } else {
+                updateDoctorRow(editIndex, doctorData);
+                editIndex = -1;
+            }
+
+            doctorForm.reset();
+        });
+
+        function addDoctorRow(data) {
+            const row = doctorTable.insertRow();
+            row.insertCell(0).innerText = data.name;
+            row.insertCell(1).innerText = data.specialization;
+            row.insertCell(2).innerText = data.schedule;
+            row.insertCell(3).innerText = data.patients;
+            const actionsCell = row.insertCell(4);
+            actionsCell.innerHTML = `
+                <button class="action-btn edit-btn" onclick="editDoctor(this)">Edit</button>
+                <button class="action-btn delete-btn" onclick="deleteDoctor(this)">Delete</button>
+            `;
+        }
+
+        function editDoctor(button) {
+            const row = button.parentElement.parentElement;
+            editIndex = row.rowIndex - 1; // Adjust for header row
+            document.getElementById('doctorName').value = row.cells[0].innerText;
+            document.getElementById('specialization').value = row.cells[1].innerText;
+            document.getElementById('schedule').value = row.cells[2].innerText;
+            document.getElementById('patients').value = row.cells[3].innerText;
+        }
+
+        function updateDoctorRow(index, data) {
+            const row = doctorTable.rows[index];
+            row.cells[0].innerText = data.name;
+            row.cells[1].innerText = data.specialization;
+            row.cells[2].innerText = data.schedule;
+            row.cells[3].innerText = data.patients;
+        }
+
+        function deleteDoctor(button) {
+            if(confirm("Are you sure you want to delete this doctor?")) {
+                const row = button.parentElement.parentElement;
+                doctorTable.deleteRow(row.rowIndex - 1);
+            }
+        }
+    </script>
+    
+</body>
+</html>

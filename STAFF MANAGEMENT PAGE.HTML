@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        section {
+            background-color: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #007BFF;
+            color: #fff;
+        }
+        input, button {
+            padding: 6px 10px;
+            margin: 5px 0;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Hospital Staff Management</h1>
+
+    <!-- Nurses Section -->
+    <section id="nurses">
+        <h2>Nurses</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+            </tr>
+            <tr>
+                <td>001</td>
+                <td>Jane Doe</td>
+                <td>Emergency</td>
+            </tr>
+            <tr>
+                <td>002</td>
+                <td>John Smith</td>
+                <td>Pediatrics</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Receptionists Section -->
+    <section id="receptionists">
+        <h2>Receptionists</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Shift</th>
+            </tr>
+            <tr>
+                <td>101</td>
+                <td>Alice Brown</td>
+                <td>Morning</td>
+            </tr>
+            <tr>
+                <td>102</td>
+                <td>Bob Green</td>
+                <td>Evening</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Accounts Section -->
+    <section id="accounts">
+        <h2>Accounts</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Role</th>
+            </tr>
+            <tr>
+                <td>201</td>
+                <td>Mary Johnson</td>
+                <td>Accountant</td>
+            </tr>
+            <tr>
+                <td>202</td>
+                <td>James Wilson</td>
+                <td>Cashier</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Attendance Tracking Section -->
+    <section id="attendance">
+        <h2>Attendance Tracking</h2>
+        <form>
+            <label for="staffId">Staff ID:</label>
+            <input type="text" id="staffId" placeholder="Enter Staff ID" required>
+            <label for="date">Date:</label>
+            <input type="date" id="date" required>
+            <label for="status">Status:</label>
+            <select id="status" required>
+                <option value="present">Present</option>
+                <option value="absent">Absent</option>
+                <option value="leave">Leave</option>
+            </select>
+            <button type="submit">Add Attendance</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>Staff ID</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+            <tr>
+                <td>001</td>
+                <td>2026-02-24</td>
+                <td>Present</td>
+            </tr>
+            <tr>
+                <td>102</td>
+                <td>2026-02-24</td>
+                <td>Absent</td>
+            </tr>
+        </table>
+    </section>
+
+</body>
+</html>
